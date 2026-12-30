@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechForge | Workshop Registration</title>
+<link rel="stylesheet" href="style.css">
+<script src="jquery.min.js" defer></script>
+<script src="validation.js" defer></script>
+</head>
+<body>
+<header class="nav">
+  <div class="brand"><span class="brand-mark">TF</span> techforge<span>.</span></div>
+  <span class="nav-tag">Workshop registration · 2026–27</span>
+</header>
+<main class="layout">
+  <aside class="intro">
+    <span class="eyebrow">TECHNICAL LEARNING SERIES</span>
+    <h1>Build skills.<br>Shape what's<br><em>next.</em></h1>
+    <p>Choose a hands-on workshop, tell us what you want to learn, and generate your registration confirmation.</p>
+    <div class="intro-art" aria-hidden="true"><div class="art-grid"></div><div class="art-card"><span>01</span><b>Learn</b><small>Explore new tools</small></div><div class="art-card second"><span>02</span><b>Build</b><small>Practice by doing</small></div></div>
+    <div class="tracks"><h2>Explore the tracks</h2>
+      <div><span>01</span><p><b>Web development</b><small>Design & build interfaces</small></p></div>
+      <div><span>02</span><p><b>AI & data science</b><small>Discover intelligent applications</small></p></div>
+      <div><span>03</span><p><b>Cloud & DevOps</b><small>Learn deployment workflows</small></p></div>
+    </div>
+  </aside>
+  <section class="panel">
+    <div class="form-title"><span class="eyebrow">YOUR REGISTRATION</span><h2>Secure your spot</h2><p>Complete the details below. Fields marked * are required.</p></div>
+    <div id="errorBox" role="alert" hidden><strong>Check your application</strong><ul id="errorList"></ul></div>
+    <form action="process.php" method="POST" id="register" novalidate>
+      <fieldset><legend><span>01</span> Participant details</legend>
+        <div class="grid">
+          <label>Full name *<input name="fullname" id="fullname" required maxlength="80" placeholder="e.g. Alex Student" autocomplete="off"></label>
+          <label>Student ID *<input name="studentid" id="studentid" required maxlength="12" placeholder="e.g. DEMO001" autocomplete="off"></label>
+          <label>Email address *<input type="email" name="email" id="email" required maxlength="120" placeholder="student@example.com" autocomplete="off"></label>
+          <label>Department *<select name="department" id="department" required>
+            <option value="">Choose department</option><option>Computer Science</option><option>Information Science</option><option>AI &amp; Machine Learning</option><option>Electronics</option><option>Mechanical</option><option>Civil</option><option>Other</option>
+          </select></label>
+          <label>Semester *<select name="semester" id="semester" required><option value="">Choose semester</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+          <label>Preferred format *<select name="format" id="format" required><option value="">Choose format</option><option>In person</option><option>Online</option></select></label>
+        </div>
+      </fieldset>
+      <fieldset><legend><span>02</span> Workshop preferences</legend>
+        <label>Workshop track *<select name="track" id="track" required><option value="">Choose a track</option><option>Web Development</option><option>AI &amp; Data Science</option><option>Cloud &amp; DevOps</option></select></label>
+        <p class="label-text">Experience level *</p>
+        <div class="choices"><label><input type="radio" name="level" value="Beginner" checked> Beginner</label><label><input type="radio" name="level" value="Intermediate"> Intermediate</label><label><input type="radio" name="level" value="Advanced"> Advanced</label></div>
+        <p class="label-text">Topics of interest * (select at least one)</p>
+        <div class="choices topics"><label><input type="checkbox" name="topics[]" value="HTML/CSS"> HTML/CSS</label><label><input type="checkbox" name="topics[]" value="Python"> Python</label><label><input type="checkbox" name="topics[]" value="JavaScript"> JavaScript</label><label><input type="checkbox" name="topics[]" value="Cloud"> Cloud</label></div>
+        <label>What would you like to learn? *<textarea name="goal" id="goal" rows="3" maxlength="250" placeholder="Share your learning goal (10–250 characters)." required></textarea></label>
+        <div class="counter"><span id="count">0</span>/250 characters</div>
+      </fieldset>
+      <label class="consent"><input type="checkbox" name="confirm" id="confirm" value="yes"> I confirm these details are for a demonstration. *</label>
+      <div class="form-actions"><button type="submit" class="primary">Submit registration <span>→</span></button><button type="reset" class="secondary">Clear form</button></div>
+      <p class="privacy">Academic demo only. Use sample information; no registration records are stored.</p>
+    </form>
+  </section>
+</main>
+<footer>TechForge 2026–27 · Academic registration demonstration</footer>
+</body>
+</html>
