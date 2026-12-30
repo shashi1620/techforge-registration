@@ -1,0 +1,35 @@
+name: PHP registration test
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint PHP
+        run: php -l process.php
+      - name: Run valid and invalid registration requests
+        run: |
+          php -S 127.0.0.1:8080 > /tmp/php-server.log 2>&1 &
+          sleep 2
+          mkdir -p output
+          curl --fail --silent http://127.0.0.1:8080/ -o output/index.html
+          curl --fail --silent -X POST http://127.0.0.1:8080/process.php \
+            --data-urlencode 'fullname=Alex Student' --data-urlencode 'studentid=DEMO001' \
+            --data-urlencode 'email=student@example.com' --data-urlencode 'department=Computer Science' \
+            --data-urlencode 'semester=5' --data-urlencode 'format=Online' \
+            --data-urlencode 'track=Web Development' --data-urlencode 'level=Beginner' \
+            --data-urlencode 'topics[]=HTML/CSS' --data-urlencode 'topics[]=JavaScript' \
+            --data-urlencode 'goal=Learn responsive web development and PHP.' \
+            --data-urlencode 'confirm=yes' -o output/confirmation.html
+          grep -q 'Registration successful' output/confirmation.html
+          grep -q 'Alex Student' output/confirmation.html
+          test "$(curl -s -o output/error.html -w '%{http_code}' -X POST http://127.0.0.1:8080/process.php)" = 422
+          grep -q 'Check your details' output/error.html
+          cp style.css validation.js jquery.min.js output/
+          echo 'Valid registration and server-side rejection passed.'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: php-test-output
+          path: output/
